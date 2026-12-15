@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYBE shop draft</title>
+<meta name="claude:search" content="A draft online clothing shop for a Gen Z streetwear brand with a placeholder name. Shoppers search and filter tees, hoodies, cargos, accessories and thrift pieces, pick a size, add to a cart and check out by sending an order email and paying with M-Pesa. Minimal white gallery-style layout with a pixel logo and small uppercase labels, like an independent resale boutique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#e6e6e6,#262626);--soft:light-dark(#f4f4f4,#171717);--red:#d0021b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;text-transform:uppercase;letter-spacing:.04em}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.logo{font-family:Silkscreen,monospace;font-weight:700;text-transform:lowercase;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:18px max(4vw,16px) 10px}
+.top .l,.top .r{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.top .r{align-items:end}
+.top .l a{text-decoration:none}.top .l a+a{color:var(--mute)}
+.top .logo{font-size:clamp(24px,5vw,40px);text-decoration:none}
+.top .r button{min-height:28px}
+.promo{text-align:center;padding:14px 16px 4px;font-size:14px}
+.promo a{text-underline-offset:4px}
+.draft{text-align:center;color:var(--mute);font-size:13px;padding-bottom:6px}
+</style>
+<header class="top">
+  <div class="l"><a href="#shop" data-go="All">Shop all</a><a href="#shop" data-go="Thrift">Thrift</a></div>
+  <a class="logo" href="#shop">vybe</a>
+  <div class="r"><a href="#how" style="text-decoration:none">How to order</a><button id="openCart">Cart <span id="count">0</span></button></div>
+</header>
+<p class="promo"><a href="#about">5% of every sale backs Kenyan startups</a></p>
+<p class="draft">Draft · placeholder name and sample products</p>
+
+<style>
+#shop{padding:8px max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.search{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:10px 8px;margin:6px 0 22px}
+.search input{flex:1;border:0;background:transparent;font-size:16px;min-height:40px;outline:0;text-transform:uppercase}
+.search input::placeholder{color:var(--mute);letter-spacing:.12em}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.catbtn{min-height:44px;letter-spacing:.1em;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.catbtn span{color:var(--mute);text-decoration:none;margin-left:10px}
+.cpage{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:0 max(4vw,16px) 40px;display:none}
+.cpage.on{display:block}
+.chead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.chead h2{font-size:15px;font-weight:400;letter-spacing:.3em;text-align:center;margin:0}
+.chead button{min-height:44px;font-size:24px;color:var(--mute);text-align:left}
+.crow{display:grid;grid-template-columns:1fr auto 76px;align-items:center;gap:16px;width:100%;min-height:104px;border-bottom:1px solid var(--line);text-align:left;font-size:clamp(17px,4vw,22px);letter-spacing:.22em}
+.crow b{font-weight:400;justify-self:start;border-bottom:2px solid transparent;padding-bottom:2px}
+.crow[aria-current=true] b{border-color:var(--ink)}
+.crow small{color:var(--mute);font-size:13px;letter-spacing:0}
+.crow svg{width:76px;height:76px}
+.tog{display:flex;align-items:center;gap:12px;color:var(--mute);letter-spacing:.1em;min-height:44px}
+.tog i{width:44px;height:24px;border:1.5px solid var(--mute);border-radius:99px;position:relative}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--mute);transition:.2s}
+.tog[aria-pressed=true]{color:var(--ink)}.tog[aria-pressed=true] i{border-color:var(--ink);background:var(--ink)}
+.tog[aria-pressed=true] i::after{left:23px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 20px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item{text-align:center}
+.pic{position:relative;aspect-ratio:1;display:grid;place-items:center;width:100%}
+.pic svg{width:82%;height:82%}
+.pic.out svg{opacity:.35}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-5deg);font:700 clamp(18px,3.6vw,30px)/1 Georgia,serif;color:var(--red);background:rgba(255,255,255,.9);border:2px solid var(--red);padding:5px 10px;white-space:nowrap;letter-spacing:.02em}
+.dots{display:flex;justify-content:center;gap:4px;margin:14px 0 18px}
+.dots button{width:22px;height:22px;display:grid;place-items:center}
+.dots button::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--ink)}
+.item h3{font-size:15px;font-weight:400;margin:0 0 6px;letter-spacing:.06em}
+.item h3 button{text-transform:inherit}
+.item .p{font-size:15px}
+.item .p.so{color:var(--red)}
+.none{text-align:center;color:var(--mute);padding:40px 0}
+</style>
+<main id="shop">
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search products"></label>
+  <div class="filters">
+    <button class="catbtn" id="catbtn">Categories<span id="catnow"></span></button>
+    <button class="tog" id="stock" aria-pressed="false">In stock <i></i></button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+#how,#about{border-top:1px solid var(--line);padding:40px max(4vw,16px);max-width:1240px;margin:0 auto}
+#how h2,#about h2{font-size:15px;font-weight:400;letter-spacing:.14em;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px}
+.steps b{display:block;font-weight:400;margin-bottom:6px}
+.steps p,#about p{margin:0;color:var(--mute);text-transform:none;letter-spacing:0;font-size:15px;max-width:60ch}
+.foot{border-top:1px solid var(--line);padding:22px max(4vw,16px) 90px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--mute);font-size:13px}
+.foot .logo{color:var(--ink);font-size:18px}
+.help{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;z-index:15;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+:root[data-theme=dark] .help{background:#fff;color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .help{background:#fff;color:#111}}
+</style>
+<section id="how">
+  <h2>How to order</h2>
+  <div class="steps">
+    <div><b>Pick your size</b><p>Add what you like to your cart.</p></div>
+    <div><b>Send your order</b><p>Checkout writes an order email for you. Just send it.</p></div>
+    <div><b>Pay with M-Pesa</b><p>Send Money to the number shown, then reply with your M-Pesa message.</p></div>
+    <div><b>Delivered</b><p>We make or source your piece after payment. Delivery in 5–7 days, anywhere in Kenya.</p></div>
+  </div>
+</section>
+<section id="about">
+  <h2>About</h2>
+  <p>Printed tees and hoodies plus hand-picked thrift, for all 47 counties. 5% of every sale goes to helping Kenyan startups grow.</p>
+</section>
+<footer class="foot"><span class="logo">vybe</span><span>Orders and help: j4yside@gmail.com</span><span>© 2026 · placeholder name</span></footer>
+<a class="help" href="mailto:j4yside@gmail.com" aria-label="Email us"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+
+<style>
+.layer{position:fixed;inset:0;z-index:50;display:none}
+.layer.on{display:block}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ph h3{font-size:15px;font-weight:400;letter-spacing:.14em;margin:0}
+.x{min-width:44px;min-height:44px;font-size:24px}
+.pb{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:16px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.line svg{width:64px;height:64px}
+.line small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border:1px solid var(--line)}
+.pf{border-top:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.row{display:flex;justify-content:space-between}
+.big{font-size:16px}
+label.f{font-size:13px;display:flex;flex-direction:column;gap:6px;color:var(--mute)}
+label.f input,label.f select{font-size:16px;min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;text-transform:none;letter-spacing:0}
+.go{min-height:52px;background:var(--ink);color:var(--bg);letter-spacing:.14em;width:100%}
+.ghost{min-height:44px;color:var(--mute);letter-spacing:.1em}
+.box{border:1px solid var(--line);padding:14px;font-size:14px}
+.box p{text-transform:none;letter-spacing:0;margin:8px 0}
+.box pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;text-transform:none;letter-spacing:0;background:var(--soft);padding:10px;margin:8px 0;max-height:200px;overflow:auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns a,.btns button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--ink);text-decoration:none;font-size:13px}
+.btns a{background:var(--ink);color:var(--bg)}
+.num{font-size:22px;letter-spacing:.06em}
+.mbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(780px,calc(100% - 24px));max-height:92vh;overflow:auto;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mimg{display:grid;place-items:center;aspect-ratio:1;background:var(--soft)}
+.mimg svg{width:80%;height:80%}
+.mtxt{padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.mtxt h3{font-size:17px;font-weight:400;letter-spacing:.08em;margin:0}
+.mtxt p{text-transform:none;letter-spacing:0;color:var(--mute);margin:0}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:48px;min-height:44px;border:1px solid var(--line);padding:0 10px}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+@media(max-width:640px){.mbox{grid-template-columns:1fr}.mimg{aspect-ratio:auto;height:250px}}
+</style>
+<div class="cpage" id="cpage" role="dialog" aria-label="Categories">
+  <div class="chead"><button id="cback" aria-label="Back">←</button><h2>Categories</h2><span></span></div>
+  <div id="clist"></div>
+</div>
+<div class="layer" id="drawer" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <aside class="panel" role="dialog" aria-label="Cart">
+    <div class="ph"><h3 id="ptitle">Cart</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="pb" id="pb"></div>
+    <div class="pf" id="pf"></div>
+  </aside>
+</div>
+<div class="layer" id="modal" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <div class="mbox" role="dialog" aria-label="Product">
+    <div class="mimg" id="mimg"></div>
+    <div class="mtxt" id="mtxt"></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+ {id:'tee-scribble',n:'Scribble back tee',c:'Tees',p:1800,k:'tee',col:'#f2f0ea',art:'scribble',d:'Boxy heavyweight cotton tee with a big hand-drawn back print.',s:['S','M','L','XL','XXL']},
+ {id:'tee-chrome',n:'Chrome star tee',c:'Tees',p:1800,k:'tee',col:'#161616',art:'star',d:'Y2K chrome star on the chest. Oversized fit.',s:['S','M','L','XL','XXL']},
+ {id:'baby-cherry',n:'Cherry baby tee',c:'Women',p:1600,k:'baby',col:'#ffd6e0',art:'cherry',d:'Cropped fitted baby tee with a small cherry print.',s:['XS','S','M','L']},
+ {id:'hood-flame',n:'Flame zip hoodie',c:'Hoodies',p:4500,k:'hood',col:'#2b2b2b',art:'flame',d:'Heavy zip hoodie with flame print down the sleeves.',s:['S','M','L','XL','XXL']},
+ {id:'hood-grey',n:'Grey box hoodie',c:'Hoodies',p:4500,k:'hood',col:'#9a9a9a',art:'wm',d:'Boxy pullover hoodie, small logo front, big logo back.',s:['S','M','L','XL','XXL']},
+ {id:'cargo-sand',n:'Sand baggy cargos',c:'Bottoms',p:3800,k:'pant',col:'#cbb894',art:'',d:'Wide-leg cargos with six pockets and toggle hems.',s:['28','30','32','34','36']},
+ {id:'jeans-wash',n:'Washed baggy jeans',c:'Bottoms',p:3500,k:'pant',col:'#7d97b8',art:'',d:'Light-wash wide-leg denim, relaxed through the leg.',s:['28','30','32','34','36']},
+ {id:'cap-wash',n:'Washed logo cap',c:'Accessories',p:1200,k:'cap',col:'#4a5b3f',art:'',d:'Washed cotton dad cap with embroidered logo.',s:['One size']},
+ {id:'thrift-jacket',n:'Vintage work jacket',c:'Thrift',p:3500,k:'jacket',col:'#7a4b2a',art:'',d:'One-off thrifted canvas work jacket. Only one available.',s:['L'],one:true},
+ {id:'thrift-camo',n:'Camo field shirt',c:'Thrift',p:2800,k:'jacket',col:'#6b6f4a',art:'',d:'One-off thrifted camo shirt. Only one available.',s:['M'],one:true,out:true}
+];
+const Z={nai:['Nairobi',400],up:['Upcountry towns',650],coast:['Coast',750],far:['Remote areas',2500]};
+const fmt=n=>'KES '+n.toLocaleString('en-KE');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function art(a,back){
+  const s=back?1.6:1,t=back?'translate(-66 -40) scale(1.6)':'';
+  let g='';
+  if(a==='scribble')g='<path d="M80 95c10-14 28-8 34 4s24 10 26-6" fill="none" stroke="#d0021b" stroke-width="5" stroke-linecap="round"/><path d="M78 112c18 6 42 6 62-2" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>';
+  if(a==='star')g='<path d="M110 72l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="#cfd6e6" stroke="#fff" stroke-width="2"/>';
+  if(a==='cherry')g='<circle cx="104" cy="104" r="7" fill="#d1152a"/><circle cx="118" cy="106" r="7" fill="#d1152a"/><path d="M104 97q6-14 16-16M118 99q0-10 2-18" stroke="#2f6b2f" stroke-width="2.5" fill="none"/>';
+  if(a==='flame')return '<path d="M52 150q10-30 0-50q18 16 14 40q10-12 6-30q16 22 4 44z" fill="#ff7a1a"/><path d="M168 150q-10-30 0-50q-18 16-14 40q-10-12-6-30q-16 22-4 44z" fill="#ff7a1a"/>';
+  if(a==='wm')g='<text x="110" y="104" text-anchor="middle" font-family="Silkscreen,monospace" font-weight="700" font-size="16" fill="#111">vybe</text>';
+  return g?'<g transform="'+t+'">'+g+'</g>':'';
+}
+function garment(k,col,a,back){
+  const sh='rgba(0,0,0,.14)';
+  const g={
+   tee:'<path d="M70 40l26-10q14 12 28 0l26 10 30 30-20 22-14-12v108H74V80L60 92 40 70z" fill="'+col+'" stroke="rgba(0,0,0,.08)"/>'+(back?'':'<path d="M96 30q14 12 28 0" fill="none" stroke="'+sh+'" stroke-width="4"/>')+'<path d="M140 80v108h6V80z" fill="'+sh+'"/>',
+   baby:'<path d="M78 46l22-8q10 10 20 0l22 8 22 22-16 16-10-8v70H82V76l-10 8-16-16z" fill="'+col+'"/>'+(back?'':'<path d="M100 38q10 10 20 0" fill="none" stroke="'+sh+'" stroke-width="4"/>'),
+   hood:'<path d="M66 50l24-12q20-26 40 0l24 12 32 40-18 70-16-4 2-66v108H66V90l2 66-16 4-18-70z" fill="'+col+'"/><path d="M90 38q20 30 40 0" fill="'+sh+'"/>'+(back?'':'<rect x="84" y="140" width="52" height="26" rx="6" fill="'+sh+'"/>'),
+   pant:'<path d="M72 30h76l14 168h-34l-18-110-18 110H58z" fill="'+col+'"/><rect x="72" y="30" width="76" height="12" fill="'+sh+'"/>'+(back?'<rect x="80" y="52" width="22" height="24" rx="3" fill="'+sh+'"/><rect x="118" y="52" width="22" height="24" rx="3" fill="'+sh+'"/>':'<rect x="60" y="110" width="20" height="26" rx="4" fill="'+sh+'"/><rect x="140" y="110" width="20" height="26" rx="4" fill="'+sh+'"/>'),
+   cap:back?'<path d="M50 130q0-70 60-70t60 70z" fill="'+col+'"/><rect x="92" y="112" width="36" height="14" rx="7" fill="'+sh+'"/>':'<path d="M50 120q0-60 60-60t60 60z" fill="'+col+'"/><path d="M40 120h90q50 0 54 16H70q-30 0-30-16z" fill="'+col+'"/><path d="M110 60v60" stroke="'+sh+'" stroke-width="3"/>',
+   jacket:'<path d="M66 44l28-12 16 18 16-18 28 12 30 40-16 96-18-4 4-70v104H66V106l4 70-18 4-16-96z" fill="'+col+'"/>'+(back?'':'<path d="M110 50v148" stroke="'+sh+'" stroke-width="4"/><rect x="80" y="110" width="22" height="18" rx="3" fill="'+sh+'"/><rect x="118" y="110" width="22" height="18" rx="3" fill="'+sh+'"/>')
+  }[k];
+  const showArt=(k==='hood'&&a==='flame')||(back?['scribble','wm'].includes(a):!['scribble'].includes(a));
+  return '<svg viewBox="0 0 220 220" aria-hidden="true">'+g+(showArt?art(a,back&&a!=='flame'):'')+'</svg>';
+}
+let cart=[];try{cart=JSON.parse(localStorage.getItem('vybe-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('vybe-cart',JSON.stringify(cart))}catch(e){}};
+let cat='All',q='',inStock=false,views={},sel=null,size=null,zone='nai',stage='cart';
+const $=id=>document.getElementById(id);
+const cats=['All',...new Set(P.map(p=>p.c))];
+
+function drawCats(){
+  $('catnow').textContent=cat==='All'?'':cat;
+  $('clist').innerHTML=cats.map(c=>{const items=P.filter(p=>c==='All'||p.c===c),f=items[0];return '<button class="crow" data-c="'+esc(c)+'" aria-current="'+(c===cat)+'"><b>'+esc(c)+'</b><small>'+items.length+'</small>'+(c==='All'?'<span></span>':garment(f.k,f.col,f.art,false))+'</button>'}).join('');
+}
+$('catbtn').onclick=()=>{drawCats();$('cpage').classList.add('on')};
+$('cback').onclick=()=>$('cpage').classList.remove('on');
+function drawGrid(){
+  const list=P.filter(p=>(cat==='All'||p.c===cat)&&(!inStock||!p.out)&&(!q||(p.n+' '+p.c).toLowerCase().includes(q)));
+  $('grid').innerHTML=list.length?list.map(p=>{const v=views[p.id]||0;return '<article class="item"><button class="pic'+(p.out?' out':'')+'" data-open="'+p.id+'" aria-label="'+esc(p.n)+'">'+garment(p.k,p.col,p.art,v===1)+(p.out?'<span class="stamp">SOLD OUT</span>':'')+'</button><div class="dots">'+[0,1].map(i=>'<button data-view="'+p.id+'" data-i="'+i+'" aria-label="'+(i?'Back':'Front')+' view" aria-current="'+(i===v)+'"></button>').join('')+'</div><h3><button data-open="'+p.id+'">'+esc(p.n)+'</button></h3><div class="p'+(p.out?' so':'')+'">'+(p.out?'Sold out':fmt(p.p))+'</div></article>'}).join(''):'<p class="none" style="grid-column:1/-1">Nothing matches that search.</p>';
+}
+$('clist').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawCats();drawGrid();$('cpage').classList.remove('on')}};
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{cat=a.dataset.go;drawCats();drawGrid()});
+$('q').oninput=e=>{q=e.target.value.trim().toLowerCase();drawGrid()};
+$('stock').onclick=()=>{inStock=!inStock;$('stock').setAttribute('aria-pressed',inStock);drawGrid()};
+$('grid').onclick=e=>{
+  const v=e.target.closest('[data-view]');if(v){views[v.dataset.view]=+v.dataset.i;drawGrid();return}
+  const o=e.target.closest('[data-open]');if(o)openP(o.dataset.open);
+};
+
+function show(id,on){$(id).classList.toggle('on',on);$(id).setAttribute('aria-hidden',!on)}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{show('drawer',false);show('modal',false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){show('drawer',false);show('modal',false);$('cpage').classList.remove('on')}});
+
+function openP(id){sel=P.find(p=>p.id===id);size=sel.s.length===1?sel.s[0]:null;$('mimg').innerHTML=garment(sel.k,sel.col,sel.art,false);drawP();show('modal',true)}
+function drawP(){
+  const out=sel.out;
+  $('mtxt').innerHTML='<h3>'+esc(sel.n)+'</h3><div'+(out?' style="color:var(--red)"':'')+'>'+(out?'Sold out':fmt(sel.p))+'</div><p>'+esc(sel.d)+'</p>'+(out?'':'<div style="font-size:13px;color:var(--mute)">Size</div><div class="sizes">'+sel.s.map(s=>'<button aria-pressed="'+(s===size)+'" data-s="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>')+'<button class="go" id="add"'+(out||!size?' disabled style="opacity:.4"':'')+'>'+(out?'Sold out':size?'Add to cart':'Pick a size')+'</button><p style="font-size:13px">Pay with M-Pesa · delivered in 5–7 days</p><button class="ghost" data-x>Close</button>';
+}
+$('mtxt').onclick=e=>{
+  const s=e.target.closest('[data-s]');if(s){size=s.dataset.s;drawP();return}
+  if(e.target.closest('[data-x]')){show('modal',false);return}
+  if(e.target.id==='add'&&size&&!sel.out){const f=cart.find(x=>x.id===sel.id&&x.s===size);if(f){if(!sel.one)f.q++}else cart.push({id:sel.id,s:size,q:1});save();count();show('modal',false);stage='cart';drawC();show('drawer',true)}
+};
+
+function count(){$('count').textContent=cart.reduce((a,x)=>a+x.q,0)}
+const sub=()=>cart.reduce((a,x)=>a+P.find(p=>p.id===x.id).p*x.q,0);
+$('openCart').onclick=()=>{stage='cart';drawC();show('drawer',true)};
+function drawC(){
+  $('ptitle').textContent=stage==='cart'?'Cart':'Checkout';
+  if(!cart.length){$('pb').innerHTML='<p style="text-align:center;color:var(--mute);margin-top:40px">Your cart is empty</p>';$('pf').innerHTML='';return}
+  if(stage==='cart'){
+    $('pb').innerHTML=cart.map((x,i)=>{const p=P.find(r=>r.id===x.id);return '<div class="line">'+garment(p.k,p.col,p.art,false)+'<div>'+esc(p.n)+'<small>Size '+esc(x.s)+' · '+fmt(p.p)+'</small></div><div class="qty"><button data-i="'+i+'" data-d="-1" aria-label="Fewer">−</button><span>'+x.q+'</span><button data-i="'+i+'" data-d="1" aria-label="More">+</button></div></div>'}).join('');
+    $('pf').innerHTML='<div class="row big"><span>Subtotal</span><span>'+fmt(sub())+'</span></div><button class="go" id="toCheck">Checkout</button>';
+  }else{
+    $('pb').innerHTML='<label class="f">Full name<input id="fn" autocomplete="name"></label><label class="f">Phone (M-Pesa)<input id="ph" inputmode="tel" autocomplete="tel"></label><label class="f">Town / nearest courier branch<input id="tw"></label><label class="f">Delivery area<select id="zn">'+Object.entries(Z).map(([k,[n,f]])=>'<option value="'+k+'"'+(k===zone?' selected':'')+'>'+n+' · '+fmt(f)+'</option>').join('')+'</select></label>';
+    $('pf').innerHTML='<div class="row"><span>Items</span><span>'+fmt(sub())+'</span></div><div class="row"><span>Delivery</span><span id="df">'+fmt(Z[zone][1])+'</span></div><div class="row big"><span>Total</span><span id="tt">'+fmt(sub()+Z[zone][1])+'</span></div><button class="go" id="place">Place order</button><button class="ghost" id="back">Back to cart</button>';
+    $('zn').onchange=e=>{zone=e.target.value;$('df').textContent=fmt(Z[zone][1]);$('tt').textContent=fmt(sub()+Z[zone][1])};
+  }
+}
+$('pb').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=cart[+b.dataset.i],p=P.find(r=>r.id===x.id);x.q+=+b.dataset.d;if(p.one&&x.q>1)x.q=1;if(x.q<1)cart.splice(+b.dataset.i,1);save();count();drawC()};
+$('pf').onclick=e=>{const id=e.target.id;if(id==='toCheck'){stage='check';drawC()}if(id==='back'){stage='cart';drawC()}if(id==='place')place();if(id==='newo'){cart=[];save();count();stage='cart';show('drawer',false)}};
+function place(){
+  const v={fn:$('fn').value.trim(),ph:$('ph').value.trim(),tw:$('tw').value.trim()};
+  if(!v.fn||!v.ph||!v.tw){for(const k in v)$(k).style.borderColor=v[k]?'':'var(--red)';return}
+  const no='VY-'+String(Date.now()).slice(-5),tot=sub()+Z[zone][1];
+  const body='Order '+no+'\n\n'+cart.map(x=>{const p=P.find(r=>r.id===x.id);return x.q+' x '+p.n+' (size '+x.s+') '+fmt(p.p*x.q)}).join('\n')+'\nDelivery ('+Z[zone][0]+'): '+fmt(Z[zone][1])+'\nTotal: '+fmt(tot)+'\n\nName: '+v.fn+'\nPhone: '+v.ph+'\nTown/branch: '+v.tw;
+  const mail='mailto:j4yside@gmail.com?subject='+encodeURIComponent('New order '+no)+'&body='+encodeURIComponent(body);
+  stage='done';$('ptitle').textContent='Almost done';
+  $('pb').innerHTML='<div class="box">1. Send your order<p>Tap Send order email. If your email app doesn’t open, copy the order and email it to j4yside@gmail.com.</p><pre>'+esc(body)+'</pre><div class="btns"><a href="'+mail+'">Send order email</a><button id="cp">Copy order</button></div></div><div class="box">2. Pay with M-Pesa<p>Send Money '+fmt(tot)+' to</p><div class="num">0702 593 867</div><p>Name shown: David. Then reply to our email with your M-Pesa message and order number '+no+'.</p></div>';
+  $('pf').innerHTML='<button class="go" id="newo">Done</button>';
+  $('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(body);ev.target.textContent='Copied'}catch(e){ev.target.textContent='Select and copy above'}};
+}
+drawCats();drawGrid();count();
+}
+</script>
+</body>
+</html>
