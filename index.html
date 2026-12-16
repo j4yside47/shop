@@ -223,15 +223,15 @@ html{overflow-x:clip}
   <div class="half hl" aria-hidden="true"></div><div class="half hr" aria-hidden="true"></div>
   <div class="in">
     <div class="shopf" aria-hidden="true">
-      <div class="sign"><span class="logo">vybe</span><span class="mono">no sign · no address</span></div>
-      <div class="awn"></div>
+      <div class="sign"><span class="bulb"></span><span class="logo">vybe</span><span class="mono">no sign · no address</span><span class="bulb"></span></div>
+      <div class="lamp l1"></div><div class="lamp l2"></div><div class="awn"></div>
       <div class="win">
         <div class="rail"><div class="vtrack"><img src="img/racer.jpg" alt=""><img src="img/cupid.jpg" alt=""><img src="img/jortsv.jpg" alt=""><img src="img/knit.jpg" alt=""><img src="img/skel.jpg" alt=""><img src="img/money.jpg" alt=""><img src="img/jeans.jpg" alt=""><img src="img/pin.jpg" alt=""><img src="img/racer.jpg" alt=""><img src="img/cupid.jpg" alt=""><img src="img/jortsv.jpg" alt=""><img src="img/knit.jpg" alt=""><img src="img/skel.jpg" alt=""><img src="img/money.jpg" alt=""><img src="img/jeans.jpg" alt=""><img src="img/pin.jpg" alt=""></div></div>
         <div class="eyes"><i></i><i></i></div>
-        <div class="shut"><span class="spray">47</span><span class="tag mono"><b id="vcount">24</b> pieces behind this</span><span class="hdl"></span></div>
+        <div class="shut"><span class="spray">47</span><span class="stc st1 mono">1 of 1</span><span class="stc st2 mono">no<br>restock</span><span class="plock"></span><span class="tag mono"><b id="vcount">24</b> pieces behind this</span><span class="hdl"></span></div>
         <span class="hang mono">CLOSED*<small>*to outsiders</small></span>
       </div>
-      <div class="gnd"></div>
+      <div class="gnd"><span class="mat mono">IYKYK</span></div>
     </div>
     <div class="mono loc">[ EVERYONE ELSE ALREADY KNEW ]</div>
     <h2 class="disp">Took you <span class="fd">long</span> enough.</h2>
@@ -1888,5 +1888,31 @@ html body .tick{position:relative;left:0;top:0;width:100%;transform:none;box-sha
 html body .tick div{animation-duration:40s}
 html body .tick .shh{font-size:11px}
 </style>
-</body>
+<style id="sf2">
+html body #door .shopf{padding:0 26px;background:
+ linear-gradient(90deg,#0c0909 0,transparent 18px,transparent calc(100% - 18px),#0c0909 100%),
+ repeating-linear-gradient(0deg,transparent 0 13px,#0c0909 13px 15px),
+ repeating-linear-gradient(90deg,#241718 0 28px,#0c0909 28px 30px);background-blend-mode:normal;border-radius:4px 4px 0 0;padding-top:10px;box-shadow:inset 0 30px 40px -20px rgba(181,74,90,.25)}
+html body #door .shopf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 30px,transparent 30px),linear-gradient(90deg,transparent 0 50%,transparent 50%);pointer-events:none}
+html body #door .sign{border:2px solid #b54a5a;box-shadow:0 0 0 3px #0c0909,0 0 18px rgba(181,74,90,.55),inset 0 0 12px rgba(181,74,90,.35);animation:neon2 6s infinite}
+html body #door .sign .logo{text-shadow:0 0 8px rgba(255,180,190,.6)}
+html body #door .sign .bulb{width:6px;height:6px;border-radius:50%;background:#ffd7a8;box-shadow:0 0 8px 2px rgba(255,200,140,.7);align-self:center}
+@keyframes neon2{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+html body #door .lamp{position:absolute;top:44px;width:16px;height:10px;background:#3a2a2c;border-radius:8px 8px 0 0;z-index:4}
+html body #door .lamp::after{content:"";position:absolute;left:-30px;right:-30px;top:10px;height:90px;background:radial-gradient(60% 100% at 50% 0,rgba(255,200,140,.22),transparent 70%);pointer-events:none}
+html body #door .lamp.l1{left:6px}html body #door .lamp.l2{right:6px}
+html body #door .win{box-shadow:inset 0 -30px 40px -20px rgba(255,190,140,.25)}
+html body #door .shut{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%),repeating-linear-gradient(180deg,#3a3031 0 1px,#2b2324 1px 8px,#191314 8px 11px)}
+html body #door .stc{position:absolute;font-size:8px;letter-spacing:.12em;text-transform:uppercase;line-height:1.15;padding:3px 5px;box-shadow:1px 1px 0 rgba(0,0,0,.4)}
+html body #door .st1{left:48%;top:12px;background:#f4f1ea;color:#7a1e2c;border:1.5px solid #7a1e2c;transform:rotate(7deg)}
+html body #door .st2{left:8px;bottom:12px;background:#7a1e2c;color:#fff;transform:rotate(-6deg);text-align:center}
+html body #door .tag{right:52px}
+html body #door .plock{position:absolute;left:50%;bottom:-16px;margin-left:-6px;width:12px;height:10px;background:#c9a24a;border-radius:2px;z-index:3}
+html body #door .plock::before{content:"";position:absolute;left:2px;top:-6px;width:6px;height:7px;border:2px solid #c9a24a;border-bottom:0;border-radius:5px 5px 0 0}
+html body #door.lift .plock{opacity:0}
+html body #door .vtrack{padding-top:9px;background:linear-gradient(90deg,transparent 27px,#8a7d7d 27px 29px,transparent 29px) 0 0/64px 9px repeat-x}
+html body #door .gnd{position:relative;height:10px;background:repeating-linear-gradient(90deg,#3a2a2c 0 40px,#2c2022 40px 42px);margin:0 -26px}
+html body #door .mat{position:absolute;left:50%;top:-3px;transform:translateX(-50%);background:#7a1e2c;color:#f4f1ea;font-size:8px;letter-spacing:.3em;padding:2px 10px 2px 13px;border-radius:2px}
+@media(max-width:640px){html body #door .dd1{display:none}html body #door .shopf{padding:10px 18px 0}html body #door .gnd{margin:0 -18px}}
+</style></body>
 </html>
