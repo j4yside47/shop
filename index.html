@@ -1934,5 +1934,69 @@ html body .tick .shh{background:#f4f1ea;color:#7a1e2c;font-weight:700}
 html body .tickw::after{content:"";display:block;height:6px;background:linear-gradient(rgba(0,0,0,.18),transparent)}
 @media(max-width:640px){html body .mbtn#openMenu{font-size:0;gap:0}html body .brand .lw{padding:6px 14px 5px}}
 @keyframes neon2{0%,92%,100%{opacity:1}93%{opacity:.6}94%{opacity:1}96%{opacity:.75}}
+</style><style id="hostile">
+/* ===== Y2K x hostile architecture ===== */
+:root{--steel:#8f8f8f;--chrome:linear-gradient(180deg,#ffffff 0,#d6d6d6 38%,#5c5c5c 52%,#e9e9e9 66%,#9a9a9a 100%)}
+/* header plate */
+html body .brand .lw{background:
+ radial-gradient(circle,#9a9a9a 1.6px,transparent 2.2px) 5px 5px/calc(100% - 10px) calc(100% - 10px) no-repeat,
+ radial-gradient(circle,#9a9a9a 1.6px,transparent 2.2px) right 5px top 5px/4px 4px no-repeat,
+ radial-gradient(circle,#9a9a9a 1.6px,transparent 2.2px) left 5px bottom 5px/4px 4px no-repeat,
+ radial-gradient(circle,#9a9a9a 1.6px,transparent 2.2px) right 5px bottom 5px/4px 4px no-repeat,
+ radial-gradient(circle,#9a9a9a 1.6px,transparent 2.2px) left 5px top 5px/4px 4px no-repeat,
+ linear-gradient(180deg,#1c1c1c,#0a0a0a);border:0;box-shadow:inset 0 1px 0 #3a3a3a,inset 0 -2px 0 #000;padding:8px 20px 7px;transform:none}
+html body .brand:hover .lw{transform:none}
+html body .brand .lw::before,html body .brand .lw::after{display:none}
+html body .brand .logo{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:none;filter:drop-shadow(0 1px 0 #000)}
+html body .brand .tm{color:var(--ink);right:-16px}
+/* spikes + steel ticker */
+html body .tickw .awn2{height:9px;border-top:0;background:conic-gradient(from 135deg at 50% 0,#6f6f6f 0 45deg,#a9a9a9 45deg 90deg,transparent 90deg) 0 0/12px 9px repeat-x}
+html body .tickw .awn2::after{display:none}
+html body .tick{padding:10px 0;border-top:2px solid #9a9a9a;border-bottom:2px solid var(--red);background:linear-gradient(180deg,#161616,#0a0a0a)}
+html body .tick span svg{stroke:#bdbdbd}
+html body .tick i{color:#9a9a9a}
+html body .tick .shh{background:var(--red);color:#fff}
+html body .tickw::after{height:4px}
+html body .cartb{box-shadow:3px 3px 0 #9a9a9a}
+html body .cartb:active{box-shadow:1px 1px 0 #9a9a9a}
+/* door: concrete */
+html body #door,html body #lockg{background:
+ repeating-linear-gradient(0deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px),
+ repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px),
+ radial-gradient(90% 60% at 50% 20%,#232323 0,#121212 60%,#0b0b0b 100%)}
+html body #door .shopf{background:
+ repeating-linear-gradient(0deg,transparent 0 47px,#111 47px 49px),
+ repeating-linear-gradient(90deg,transparent 0 63px,#111 63px 65px),
+ linear-gradient(180deg,#363636,#262626);box-shadow:none;border-radius:0}
+html body #door .sign{border:0;box-shadow:inset 0 1px 0 #3a3a3a,0 3px 0 #000;background:
+ radial-gradient(circle,#9a9a9a 1.5px,transparent 2px) left 5px top 5px/4px 4px no-repeat,
+ radial-gradient(circle,#9a9a9a 1.5px,transparent 2px) right 5px top 5px/4px 4px no-repeat,
+ radial-gradient(circle,#9a9a9a 1.5px,transparent 2px) left 5px bottom 5px/4px 4px no-repeat,
+ radial-gradient(circle,#9a9a9a 1.5px,transparent 2px) right 5px bottom 5px/4px 4px no-repeat,
+ linear-gradient(180deg,#1c1c1c,#0a0a0a);animation:none;padding:7px 18px}
+html body #door .sign .bulb{display:none}
+html body #door .sign .logo{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+html body #door .sign .mono{color:#9a9a9a}
+html body #door .awn{height:16px;background:linear-gradient(180deg,#4a4a4a,#2e2e2e);border-top:0;animation:none;box-shadow:0 4px 0 #111}
+html body #door .awn::after{top:-9px;height:9px;background:conic-gradient(from 135deg at 50% 0,#6f6f6f 0 45deg,#b5b5b5 45deg 90deg,transparent 90deg) 0 0/12px 9px repeat-x}
+html body #door .lamp{top:36px;width:22px;height:9px;background:#cfcfcf;border-radius:0;box-shadow:0 0 0 2px #111}
+html body #door .lamp::after{background:radial-gradient(60% 100% at 50% 0,rgba(225,235,255,.16),transparent 70%)}
+html body #door .win{border-color:#111;box-shadow:inset 0 -30px 40px -20px rgba(225,235,255,.12)}
+html body #door .gnd{background:repeating-linear-gradient(90deg,#3a3a3a 0 38px,#1a1a1a 38px 40px)}
+html body #door .dd2{display:none}
+html body #door .dd3,html body #door .dd4{color:#bdbdbd}
+html body #door .dd1{stroke:#9a9a9a}html body #door .dd1 text{fill:#bdbdbd}
+html body #door p .hd2{color:#f4f1ea;text-decoration:underline;text-decoration-color:#7a1e2c;text-underline-offset:4px}
+html body #door #skipin,html body #door .safe.go .lbl{color:#f4f1ea}
+html body #door #dial g{stroke:#d0d0d0}
+html body #door .safe>span>svg>circle,html body #door .safe svg>circle{stroke:#4a4a4a}
+html body #door .code b{background:#151515;border-color:#3a3a3a;border-radius:0}
+html body #door .half{background:linear-gradient(90deg,#2a2a2a,#3a3a3a 50%,#2a2a2a)}
+html body #door .half::after{background:#7a1e2c}
+html body #door .hang{background:#7a1e2c}
+html body #door .tag{background:#e9e9e9}
+html body #door .st1{background:#e9e9e9}
+html body #lockg .gk,html body #lockg .gm{color:#bdbdbd}
+html body #lockg h2{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style></body>
 </html>
